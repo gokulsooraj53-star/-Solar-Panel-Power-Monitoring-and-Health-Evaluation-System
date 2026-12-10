@@ -1,0 +1,240 @@
+* { box-sizing: border-box; }
+
+body {
+  background: black;
+  font-family: monospace;
+  color: #ff8800;
+  margin: 0;
+  padding: 20px;
+  overflow-x: hidden;
+  animation: flicker 2.5s infinite;
+  cursor: none;
+}
+
+/* Scanlines */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,136,0,0.04),
+    rgba(255,136,0,0.04) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 0.99; }
+  100% { opacity: 0.97; }
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 0 0 12px #ff8800;
+  letter-spacing: 2px;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Navigation Container */
+.nav-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+/* Navigation Buttons */
+.nav-btn {
+  background: #111;
+  color: #ff8800;
+  border: 2px solid #ff8800;
+  padding: 12px 24px;
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255,136,0,0.3);
+  text-transform: uppercase;
+}
+
+.nav-btn:hover {
+  background: rgba(255,136,0,0.1);
+  box-shadow: 0 0 20px rgba(255,136,0,0.6);
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: #ff8800;
+  color: #111;
+  box-shadow: 0 0 25px #ff8800;
+  font-weight: bold;
+}
+
+.crt-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.crt {
+  width: 100%;
+  padding: 50px 40px 60px;
+  background: #111;
+  position: relative;
+  border-radius: 35px;
+  border: 3px solid #ff8800;
+  box-shadow:
+    0 0 25px #ff8800,
+    inset 0 0 80px rgba(255,136,0,0.12);
+}
+
+.crt h2 {
+  margin-top: 0;
+  text-align: center;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #ff8800;
+}
+
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 35px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,136,0,0.05) 0%,
+    rgba(0,0,0,0.5) 80%
+  );
+  pointer-events: none;
+}
+
+.gauge-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 80px;
+}
+
+.gauge-box {
+  text-align: center;
+  position: relative;
+  width: 320px;
+}
+
+.gauge-box p {
+  margin-top: 10px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: transparent;
+}
+
+/* ===== FIXED CURSOR ===== */
+
+.crt-cursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff8800;
+  pointer-events: none;
+  z-index: 5000;
+  box-shadow:
+    0 0 6px #ff8800,
+    0 0 12px #ff8800,
+    0 0 20px rgba(255,136,0,0.6);
+  animation: cursorFlicker 0.12s infinite alternate;
+  /* Note: transform is handled by JavaScript */
+}
+
+@keyframes cursorFlicker {
+  from { opacity: 0.9; }
+  to { opacity: 0.6; }
+}
+
+#bootScreen {
+  position: fixed;
+  inset: 0;
+  background: black;
+  color: #ff8800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  font-size: 18px;
+  text-shadow: 0 0 8px #ff8800;
+  padding: 20px;
+  text-align: center;
+}
+
+#bootScreen pre {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .gauge-row {
+    gap: 40px;
+  }
+  
+  .gauge-box {
+    width: 250px;
+  }
+  
+  .crt {
+    padding: 30px 20px 40px;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .nav-container {
+    gap: 10px;
+  }
+
+  .nav-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}
+
+
+/* Health Chart container tweak */
+#healthChart {
+  margin-top: 20px;
+}
+
+/* Degradation text overlay */
+.health-overlay {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 16px;
+  text-shadow: 0 0 8px #ff8800;
+}

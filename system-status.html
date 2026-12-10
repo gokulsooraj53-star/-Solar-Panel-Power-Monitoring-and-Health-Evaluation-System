@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar CRT Dashboard - System Status</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bootScreen">
+  <pre id="bootText"></pre>
+</div>
+
+<h1 class="title">
+  SOLAR MONITORING TERMINAL<span class="cursor">█</span>
+</h1>
+
+<!-- Navigation -->
+<div class="nav-container">
+  <button class="nav-btn" onclick="window.location.href='index.html'">REAL-TIME POWER</button>
+  <button class="nav-btn" onclick="window.location.href='panel-health.html'">PANEL HEALTH</button>
+  <button class="nav-btn active" onclick="window.location.href='system-status.html'">SYSTEM STATUS</button>
+  <button class="nav-btn" onclick="window.location.href='analytics.html'">ANALYTICS</button>
+</div>
+
+<div class="crt-grid">
+  <!-- SYSTEM STATUS -->
+  <div class="crt">
+    <h2>SYSTEM STATUS</h2>
+    <div class="gauge-row">
+
+      <div class="gauge-box">
+        <canvas id="voltageGauge"></canvas>
+        <!-- Gauge max: 6 V (panel rated voltage) -->
+        <p>Voltage: <span id="voltage">--</span> V</p>
+      </div>
+
+      <div class="gauge-box">
+        <canvas id="currentGauge"></canvas>
+        <!-- Gauge max: 250 mA (panel rated current) -->
+        <p>Current: <span id="current">--</span> mA</p>
+      </div>
+
+      <div class="gauge-box">
+        <canvas id="powerGauge"></canvas>
+        <!-- Gauge max: 1.5 W (6V × 0.25A) -->
+        <p>Power: <span id="power">--</span> W</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="crt-cursor"></div>
+<script src="script-status.js"></script>
+</body>
+</html>

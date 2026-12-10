@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar CRT Dashboard - Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bootScreen">
+  <pre id="bootText"></pre>
+</div>
+
+<h1 class="title">
+  SOLAR MONITORING TERMINAL<span class="cursor">█</span>
+</h1>
+
+<!-- Navigation -->
+<div class="nav-container">
+  <button class="nav-btn" onclick="window.location.href='index.html'">REAL-TIME POWER</button>
+  <button class="nav-btn" onclick="window.location.href='panel-health.html'">PANEL HEALTH</button>
+  <button class="nav-btn" onclick="window.location.href='system-status.html'">SYSTEM STATUS</button>
+  <button class="nav-btn active" onclick="window.location.href='analytics.html'">ANALYTICS</button>
+</div>
+
+<div class="crt-grid">
+
+  <!-- Daily chart: Wh — panel max ~18 Wh/day (1.5W × 12 peak-sun hrs) -->
+  <div class="crt">
+    <h2>DAILY ENERGY (Wh)</h2>
+    <canvas id="dailyChart"></canvas>
+  </div>
+
+  <!-- Monthly chart: cumulative Wh -->
+  <div class="crt">
+    <h2>MONTHLY COMPARISON (Wh)</h2>
+    <canvas id="monthlyChart"></canvas>
+  </div>
+
+</div>
+
+<div class="crt-cursor"></div>
+<script src="script-analytics.js"></script>
+</body>
+</html>

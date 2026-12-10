@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Solar CRT Dashboard - Panel Health</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Condition selector buttons ── */
+    #conditionSelector button:hover {
+      opacity: 0.85 !important;
+    }
+
+    /* ── Warning symbol ── */
+    #warnSymbol {
+      position:    fixed;
+      top:         18px;
+      right:       20px;
+      width:       42px;
+      height:      42px;
+      cursor:      pointer;
+      opacity:     0.18;
+      transition:  opacity 0.3s;
+      z-index:     999;
+      user-select: none;
+    }
+    #warnSymbol.warn-active {
+      opacity: 0.9;
+    }
+    #warnSymbol.warn-blink {
+      animation: warnBlink 0.7s step-start infinite;
+    }
+    @keyframes warnBlink {
+      0%,100% { opacity: 0.9; }
+      50%      { opacity: 0.1; }
+    }
+
+    /* ── Warning popup ── */
+    #warnPopup {
+      display:        none;
+      position:       fixed;
+      top:            50%;
+      left:           50%;
+      transform:      translate(-50%, -50%);
+      background:     #0d0d0d;
+      border:         1px solid #ff8800;
+      box-shadow:     0 0 24px rgba(255,136,0,0.45);
+      padding:        28px 36px;
+      font-family:    monospace;
+      color:          #ff8800;
+      letter-spacing: 1px;
+      text-align:     center;
+      z-index:        1000;
+      min-width:      300px;
+      max-width:      420px;
+    }
+    #warnPopup h3 {
+      margin:         0 0 14px 0;
+      font-size:      14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color:          #ffaa00;
+    }
+    #warnPopup p {
+      margin:      0 0 18px 0;
+      font-size:   13px;
+      line-height: 1.6;
+    }
+    #warnPopup button {
+      background:     transparent;
+      border:         1px solid #ff8800;
+      color:          #ff8800;
+      font-family:    monospace;
+      font-size:      11px;
+      letter-spacing: 1px;
+      padding:        6px 20px;
+      cursor:         pointer;
+      text-transform: uppercase;
+    }
+    #warnPopup button:hover {
+      background: rgba(255,136,0,0.12);
+    }
+
+    /* ── Overlay behind popup ── */
+    #warnOverlay {
+      display:    none;
+      position:   fixed;
+      inset:      0;
+      background: rgba(0,0,0,0.55);
+      z-index:    999;
+    }
+  </style>
+</head>
+<body>
+
+<div id="bootScreen">
+  <pre id="bootText"></pre>
+</div>
+
+<h1 class="title">
+  SOLAR MONITORING TERMINAL<span class="cursor">█</span>
+</h1>
+
+<!-- Navigation -->
+<div class="nav-container">
+  <button class="nav-btn" onclick="window.location.href='index.html'">REAL-TIME POWER</button>
+  <button class="nav-btn active" onclick="window.location.href='panel-health.html'">PANEL HEALTH</button>
+  <button class="nav-btn" onclick="window.location.href='system-status.html'">SYSTEM STATUS</button>
+  <button class="nav-btn" onclick="window.location.href='analytics.html'">ANALYTICS</button>
+</div>
+
+<!-- Warning triangle (top-right corner, always present, dimmed until triggered) -->
+<svg id="warnSymbol" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+  <polygon points="50,6 96,86 4,86"
+           fill="none" stroke="#ff8800" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="50" y1="34" x2="50" y2="60"
+        stroke="#ff8800" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="50" cy="72" r="4.5" fill="#ff8800"/>
+</svg>
+
+<!-- Dark overlay behind popup -->
+<div id="warnOverlay" onclick="closeWarnPopup()"></div>
+
+<!-- Warning popup -->
+<div id="warnPopup">
+  <h3>⚠ Performance Alert</h3>
+  <p id="warnMessage">System output has decreased.</p>
+  <button onclick="closeWarnPopup()">DISMISS</button>
+</div>
+
+<div class="crt-grid">
+  <div class="crt">
+    <h2>PANEL HEALTH</h2>
+    <span id="healthOverlay" class="health-overlay">HEALTH: --%</span>
+    <canvas id="healthChart"></canvas>
+  </div>
+</div>
+
+<div class="crt-cursor"></div>
+<script src="script-health.js"></script>
+</body>
+</html>
